@@ -1,6 +1,6 @@
 import html from './apps.html?raw';
 import todo_store, { filters } from '../store/TODO.store.js';
-import { render_TODO, render_Pending, set_Tazo_title } from './models/use-cases/barril.js';
+import { render_TODO, render_Pending, set_Tazo_title, init_Theme } from './models/use-cases/barril.js';
 
 const elementIDs = {
         clear_completed: '.clear-completed',
@@ -32,6 +32,7 @@ export const Apps = ( elementId ) => {
             const apps = document.createElement('div');
                   apps.innerHTML = html;  
                   document.querySelector(elementId).append(apps);
+                  init_Theme();
                   set_Tazo_title();
                   display_TODO();
         })();

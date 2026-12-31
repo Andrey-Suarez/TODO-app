@@ -528,3 +528,140 @@ hr {
 		left: 8px;
 	}
 }
+
+/* Dark mode support */
+
+:root {
+	--background-color: #f5f5f5;
+	--text-color: #111111;
+	--todo-background: #fff;
+	--todo-border: #e6e6e6;
+	--todo-text-color: #4d4d4d;
+	--todo-completed-color: #cdcdcd;
+	--toggle-background: #ededed;
+	--toggle-checked-background: #bddad5;
+	--destroy-color: #cc9a9a;
+}
+
+[data-theme='dark'] {
+	--background-color: #1f1f1f;
+	--text-color: #f5f5f5;
+	--todo-background: #2c2c2c;
+	--todo-border: #444;
+	--todo-text-color: #f5f5f5;
+	--todo-completed-color: #888;
+	--toggle-background: #444;
+	--toggle-checked-background: #5dc2af;
+	--destroy-color: #ff6b6b;
+}
+
+body {
+	background: var(--background-color);
+	color: var(--text-color);
+	margin: 0 auto;
+	padding: 40px 20px;
+	min-height: 100dvh;
+	transition: background 0.3s, color 0.3s;
+}
+
+.container {
+	max-width: 550px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.todoapp {
+	background: var(--todo-background);
+	color: var(--text-color);
+	transition: background 0.3s, color 0.3s;
+}
+
+.todo-list li {
+	border-color: var(--todo-border);
+}
+
+.todo-list li label {
+	color: var(--todo-text-color);
+}
+
+.todo-list li.completed label {
+	color: var(--todo-completed-color);
+}
+
+.cards-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 20px;
+
+	.card {
+		background: var(--todo-background);
+		border: 1px solid var(--todo-border);
+		border-radius: 5px;
+		overflow: hidden;
+		transition: all 0.3s ease;
+	}
+
+	h3 {
+		margin: 0 0 10px 0;
+		font-size: 1.2rem;
+	}
+
+	p {
+		margin: 0 0 10px 0;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	button {
+		background: var(--toggle-background);
+		background: var(--toggle-checked-background);
+		color: white;
+		border: none;
+		padding: 10px 20px;
+		cursor: pointer;
+		font-weight: bold;
+		border-radius: 5px;
+		transition: all 0.3s ease;
+	}
+
+	&:hover {
+		background: var(--toggle-checked-background);
+	}
+
+}
+
+.toggle-btn {
+	background: var(--toggle-background);
+	color: white;
+	border: none;
+	padding: 10px 20px;
+	cursor: pointer;
+	font-weight: bold;
+	border-radius: 5px;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	z-index: 1000;
+	font-size: 1rem;
+
+	&:hover {
+		transform: scale(1.1);
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	}
+
+}
+
+.sun {
+	display: inline-block;
+}
+.moon {
+	display: none;
+}
+
+[data-theme='dark'] .sun {
+	display: none;
+}
+[data-theme='dark'] .moon {
+	display: inline-block;
+}

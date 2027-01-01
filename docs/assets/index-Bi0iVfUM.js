@@ -44,25 +44,10 @@
     </footer>\r
 </section>\r
 \r
-    <footer>\r
-\r
-        <button id="theme-btn" class="toggle-btn">\r
-        <span class="sun">☀️</span>\r
-        <span class="moon">🌙</span>\r
-        </button>\r
-\r
-        <div class="container">\r
-            <h1> Dark mode just four you, Tazo! </h1>\r
-            <div class="cards-grid"> \r
-            <div class="card">\r
-                <h2>Dark Mode</h2>\r
-                <p>¡Activa el modo oscuro para una experiencia más cómoda en entornos con poca luz!</p>\r
-                \r
-            </div>\r
-\r
-        </div>\r
-\r
-    </footer>\r
+<button id="theme-btn" class="toggle-btn">\r
+    <span class="sun">☀️</span>\r
+    <span class="moon">🌙</span>\r
+</button>\r
 \r
 \r
 <footer class="info">\r
